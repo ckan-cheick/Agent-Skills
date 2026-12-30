@@ -1,0 +1,24 @@
+{
+  "name": "anti-slop-senior-rules",
+  "description": "Règles ESLint / Oxlint strictes pour détecter et bloquer le Code Slop généré par l'IA",
+  "rules": {
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+    "no-duplicate-imports": "error",
+    "no-shadow": "error",
+    "@typescript-eslint/no-explicit-any": "error",
+    "@typescript-eslint/explicit-function-return-type": ["warn", { "allowExpressions": true }],
+    "@typescript-eslint/no-floating-promises": "error",
+    "@typescript-eslint/await-thenable": "error",
+    "@typescript-eslint/no-misused-promises": "error",
+    "@typescript-eslint/strict-boolean-expressions": "warn",
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
+    "max-lines-per-function": ["warn", { "max": 75, "skipBlankLines": true, "skipComments": true }],
+    "complexity": ["error", 12],
+    "max-depth": ["error", 4],
+    "max-params": ["error", 4],
+    "no-param-reassign": "error",
+    "eqeqeq": ["error", "always"],
+    "prefer-const": "error",
+    "no-var": "error"
+  }
+}

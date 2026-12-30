@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture Système IA — Tableau Blanc Interactif (Style Écriture à la Main)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@600;700&family=Patrick+Hand&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #fcfbf7;
+      --grid-color: rgba(60, 60, 60, 0.06);
+      --text-color: #22252a;
+      --card-bg: #ffffff;
+      --card-border: #2c3e50;
+      --accent-blue: #2563eb;
+      --accent-amber: #d97706;
+      --accent-emerald: #059669;
+      --accent-rose: #e11d48;
+      --accent-purple: #7c3aed;
+      --font-hand: 'Patrick Hand', 'Caveat', 'Comic Sans MS', cursive, sans-serif;
+      --font-title: 'Caveat', cursive, sans-serif;
+      --font-code: 'Fira Code', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #1a1e24;
+      --grid-color: rgba(255, 255, 255, 0.05);
+      --text-color: #f1f5f9;
+      --card-bg: #232931;
+      --card-border: #94a3b8;
+      --accent-blue: #60a5fa;
+      --accent-amber: #fbbf24;
+      --accent-emerald: #34d399;
+      --accent-rose: #fb7185;
+      --accent-purple: #a78bfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-color);
+      background-image: 
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-color);
+      font-family: var(--font-hand);
+      font-size: 19px;
+      line-height: 1.4;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* En-tête / Toolbar */
+    header {
+      background: var(--card-bg);
+      border-bottom: 2px dashed var(--card-border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      z-index: 10;
+    }
+
+    .title-group h1 {
+      font-family: var(--font-title);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-group p {
+      font-size: 16px;
+      opacity: 0.8;
+      margin-top: -2px;
+    }
+
+    .controls-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .sketch-btn {
+      font-family: var(--font-hand);
+      font-size: 18px;
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 2px solid var(--card-border);
+      padding: 6px 14px;
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+      cursor: pointer;
+      box-shadow: 2px 3px 0 var(--card-border);
+      transition: all 0.15s ease;
+    }
+
+    .sketch-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 4px 0 var(--card-border);
+    }
+
+    .sketch-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--card-border);
+    }
+
+    .sketch-btn.active {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: #1e3a8a;
+    }
+
+    /* Main Container */
+    .workspace {
+      flex: 1;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Canvas / Whiteboard */
+    .whiteboard-canvas {
+      flex: 1;
+      overflow: auto;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .diagram-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      min-width: 820px;
+      position: relative;
+    }
+
+    /* Hand-drawn Cards / Nodes */
+    .node-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+      padding: 16px 20px;
+      cursor: pointer;
+      box-shadow: 3px 4px 0 var(--card-border);
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      user-select: none;
+    }
+
+    .node-card:hover {
+      transform: scale(1.02) rotate(-0.5deg);
+      box-shadow: 5px 6px 0 var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    .node-card.selected {
+      border-color: var(--accent-rose);
+      box-shadow: 5px 6px 0 var(--accent-rose);
+      transform: scale(1.03) rotate(0.5deg);
+    }
+
+    .node-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .node-title {
+      font-family: var(--font-title);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .node-badge {
+      font-size: 14px;
+      padding: 2px 8px;
+      border: 1px dashed var(--card-border);
+      border-radius: 12px;
+      font-family: var(--font-code);
+    }
+
+    .node-desc {
+      font-size: 17px;
+      opacity: 0.9;
+    }
+
+    .node-footer {
+      margin-top: 8px;
+      font-size: 14px;
+      font-family: var(--font-code);
+      display: flex;
+      gap: 14px;
+      opacity: 0.8;
+      border-top: 1px dotted var(--grid-color);
+      padding-top: 4px;
+    }
+
+    /* Row Layouts */
+    .diagram-row {
+      display: flex;
+      gap: 28px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Connectors (Handmade arrows) */
+    .arrow-down {
+      width: 2px;
+      height: 32px;
+      background: var(--card-border);
+      position: relative;
+      margin: -8px 0;
+    }
+
+    .arrow-down::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: -5px;
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid var(--card-border);
+    }
+
+    /* Inspector Side Panel */
+    .inspector-panel {
+      width: 440px;
+      background: var(--card-bg);
+      border-left: 2px dashed var(--card-border);
+      padding: 24px;
+      overflow-y: auto;
+      box-shadow: -4px 0 16px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .inspector-title {
+      font-family: var(--font-title);
+      font-size: 30px;
+      color: var(--accent-rose);
+      border-bottom: 2px solid var(--accent-rose);
+      padding-bottom: 4px;
+    }
+
+    .section-box {
+      background: rgba(0,0,0,0.02);
+      border: 1px solid var(--grid-color);
+      padding: 14px;
+      border-radius: 8px;
+    }
+
+    .section-box h3 {
+      font-family: var(--font-title);
+      font-size: 22px;
+      margin-bottom: 6px;
+      color: var(--accent-amber);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-box p, .section-box ul {
+      font-size: 17px;
+    }
+
+    .section-box ul {
+      list-style-type: square;
+      padding-left: 20px;
+      margin-top: 4px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-family: var(--font-code);
+      font-size: 13px;
+      padding: 2px 6px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--accent-blue);
+      border-radius: 4px;
+      margin: 2px;
+    }
+
+    .sim-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .sim-fill {
+      height: 100%;
+      background: var(--accent-emerald);
+      width: 60%;
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="title-group">
+      <h1>✏️ AI Architecture Whiteboard — Studio de Conception</h1>
+      <p>Modélisation visuelle interactive, arbitrage des choix ("Pourquoi ça et pas ça") & suggestions d'alternatives</p>
+    </div>
+    <div class="controls-group">
+      <button class="sketch-btn active" id="btnModeWorkflow" onclick="switchTopology('workflow')">Workflow Séquentiel (95% Fiable)</button>
+      <button class="sketch-btn" id="btnModeReAct" onclick="switchTopology('react')">Agent Solo ReAct + Outils</button>
+      <button class="sketch-btn" id="btnModeMulti" onclick="switchTopology('multi')">Multi-Agents Hiérarchique</button>
+      <button class="sketch-btn" onclick="toggleTheme()">🌓 Thème</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Whiteboard Canvas -->
+    <div class="whiteboard-canvas">
+      <div class="diagram-container" id="diagramContainer">
+        <!-- Dynamically rendered nodes -->
+      </div>
+    </div>
+
+    <!-- Inspector Side Panel -->
+    <div class="inspector-panel" id="inspectorPanel">
+      <h2 class="inspector-title" id="inspTitle">Sélectionnez un composant</h2>
+      <p id="inspIntro" style="opacity: 0.85;">Cliquez sur n'importe quel bloc du tableau blanc pour découvrir le raisonnement technique d'architecture, les alternatives rejetées et les métriques de performance.</p>
+
+      <div class="section-box" id="boxWhy">
+        <h3>💡 Pourquoi ce choix ? ("Pourquoi ça et pas ça")</h3>
+        <p id="inspWhy">Choisissez un bloc pour explorer la justification théorique et empirique.</p>
+      </div>
+
+      <div class="section-box" id="boxAlternatives">
+        <h3>⚖️ Alternatives Analysées & Rejetées</h3>
+        <ul id="inspAlternatives">
+          <li>Aucun composant sélectionné.</li>
+        </ul>
+      </div>
+
+      <div class="section-box" id="boxMetrics">
+        <h3>⏱️ Coût & Latence Estimés</h3>
+        <p id="inspMetrics">Latence : - | Coût unitaire : -</p>
+        <div class="sim-bar"><div class="sim-fill" id="inspLatencyBar"></div></div>
+      </div>
+
+      <div class="section-box" id="boxGuardrails">
+        <h3>🛡️ Risques & Garde-Fous Architecturaux</h3>
+        <p id="inspGuardrails">Protection contre le dérapage et les failles de contexte.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Topology data with component details, rationale, alternatives, metrics
+    const topologies = {
+      workflow: {
+        name: "Workflow Séquentiel Robuste",
+        nodes: [
+          {
+            id: "input_guard",
+            title: "1. Guardrail d'Entrée (Scope & Injection)",
+            desc: "Filtre déterministe par regex et vérification d'invariants",
+            badge: "Déterministe | < 5ms",
+            why: "Arrête net les prompt injections directes et les requêtes hors-périmètre avant tout appel payant de LLM.",
+            alternatives: [
+              "LLM évaluateur en amont (Rejeté : Trop lent +2s et coûteux)",
+              "Absence de guardrail (Rejeté : Risque critique de détournement d'outils)"
+            ],
+            latency: "5 ms",
+            cost: "0.0000 $",
+            latencyScore: 5,
+            guardrails: "Limiteur de débit (Rate Limit) + Sanitisation stricte des balises d'instructions."
+          },
+          {
+            id: "router",
+            title: "2. Routeur d'Intention & Cascade de Modèles",
+            desc: "Petit modèle rapide (Gemini Flash / Claude Haiku)",
+            badge: "Modèle Flash | ~250ms",
+            why: "Ne jamais utiliser un modèle de frontière à 15$/M tokens pour classifier du texte. Un modèle léger suffit amplement.",
+            alternatives: [
+              "GPT-4o / Claude 3.5 Sonnet direct (Rejeté : Gaspillage budgétaire x20)",
+              "Regex pure (Rejeté : Trop rigide face aux variations de langage naturel)"
+            ],
+            latency: "280 ms (TTFT)",
+            cost: "0.0003 $",
+            latencyScore: 20,
+            guardrails: "Sortie typée en JSON Schema avec énumération stricte des routes autorisées."
+          },
+          {
+            id: "context_mem",
+            title: "3. Context Engine & Mémoire Sémantique SQL",
+            desc: "Injection ciblée d'une Context Card (PostgreSQL)",
+            badge: "SQL Hybride | ~30ms",
+            why: "La mémoire de faits doit être déterministe (SQL synchrone). Évite l'effet Lost in the Middle en restant sous 3 000 tokens.",
+            alternatives: [
+              "RAG vectoriel sur toute la conversation (Rejeté : Flou sur les montants exacts)",
+              "Historique de chat complet brut (Rejeté : Context Rot et coûts démultipliés)"
+            ],
+            latency: "35 ms",
+            cost: "0.0001 $",
+            latencyScore: 10,
+            guardrails: "Plafond d'injection de 10 faits maximum ; nettoyage automatique des données obsolètes."
+          },
+          {
+            id: "execution_core",
+            title: "4. Exécution Métier & Outils Typés (Zod/MCP)",
+            desc: "Pipeline de code déterministe avec points d'arrêt HITL",
+            badge: "Code Python/TS + Sandbox",
+            why: "Le code contrôle la séquence d'exécution. Les opérations financières et critiques sont vérifiées par un humain.",
+            alternatives: [
+              "Agent autonome décidant des étapes (Rejeté : Risque d'appels d'outils redondants)",
+              "Appel d'API sans validation Zod (Rejeté : Crash serveur en cas de format inattendu)"
+            ],
+            latency: "150 ms",
+            cost: "0.0000 $",
+            latencyScore: 15,
+            guardrails: "Clés d'idempotence sur chaque écriture BDD/Stripe. Sandbox étanche."
+          },
+          {
+            id: "output_guard",
+            title: "5. Guardrail de Sortie & Évaluation Continue",
+            desc: "Vérificateur de fuite PII & Traçabilité LangSmith",
+            badge: "Observabilité & CI Evals",
+            why: "Garantit qu'aucune clé API ou donnée privée ne fuit dans la réponse finale renvoyée au client.",
+            alternatives: [
+              "Faire confiance aveugle au modèle (Rejeté : Faille légale RGPD)",
+              "Logs textuels simples (Rejeté : Impossible de déboguer les variations non déterministes)"
+            ],
+            latency: "12 ms",
+            cost: "0.0000 $",
+            latencyScore: 8,
+            guardrails: "Capture 100% des traces d'échec pour enrichir le Golden Dataset de tests."
+          }
+        ]
+      },
+      react: {
+        name: "Agent Solo ReAct + Outils MCP",
+        nodes: [
+          {
+            id: "react_brain",
+            title: "1. Cerveau ReAct (Raisonnement & Intention)",
+            desc: "Modèle Frontier (Claude 3.5 Sonnet / GPT-4o)",
+            badge: "Frontier | ~1 200ms",
+            why: "Nécessaire ici car l'agent doit formuler un plan de pensée (Chain-of-Thought) et arbitrer dynamiquement.",
+            alternatives: [
+              "Modèle 8B local (Rejeté : Incapacité à planifier au-delà de 2 étapes)",
+              "Modèle sans raisonnement (Rejeté : Sélection erronée d'outils)"
+            ],
+            latency: "1 400 ms",
+            cost: "0.0150 $",
+            latencyScore: 60,
+            guardrails: "Plafond de température à 0.0 pour réduire la variance."
+          },
+          {
+            id: "harness_loop",
+            title: "2. Agent Harness & Interception d'Outils",
+            desc: "Boucle de contrôle ReAct avec plafond d'itérations",
+            badge: "Harness Engine | Max 8 tours",
+            why: "Empêche l'agent d'inventer des fausses observations et stoppe net les boucles infinies de retry.",
+            alternatives: [
+              "Boucle while True ouverte (Rejeté : Risque de facture de 50$ en cas de bug)",
+              "Exécution directe non interceptée (Rejeté : Hallucinations d'observations)"
+            ],
+            latency: "Variable",
+            cost: "Inclus",
+            latencyScore: 40,
+            guardrails: "Détecteur de stagnation (arrête la boucle après 3 appels identiques consécutifs)."
+          },
+          {
+            id: "mcp_registry",
+            title: "3. Registre d'Outils MCP (Principe du Moindre Privilège)",
+            desc: "Serveurs MCP PostgreSQL, Docs & Actions externes",
+            badge: "MCP JSON-RPC",
+            why: "Standardisation universelle des connexions d'outils avec typage rigide.",
+            alternatives: [
+              "Fonctions ad-hoc en dur (Rejeté : Maintenance lourde, impossible à réutiliser)",
+              "Exposer 50 outils en vrac (Rejeté : Tool Sprawl et chute de précision de 35%)"
+            ],
+            latency: "80 ms / appel",
+            cost: "0.0000 $",
+            latencyScore: 25,
+            guardrails: "Validation de schéma Zod en amont de chaque exécution."
+          }
+        ]
+      },
+      multi: {
+        name: "Système Multi-Agents Hiérarchique",
+        nodes: [
+          {
+            id: "supervisor_agent",
+            title: "1. Agent Superviseur & Planificateur",
+            desc: "Orchestrateur central gérant le State Partagé",
+            badge: "Claude Sonnet | Décomposition",
+            why: "Isole la complexité : le superviseur ne résout pas la tâche, il découpe le brief et coordonne les spécialistes.",
+            alternatives: [
+              "Essaim sans hiérarchie (Swarm libre) (Rejeté : Risque de dérive chaotique)",
+              "Agent monolithique unique (Rejeté : Saturation de contexte)"
+            ],
+            latency: "2 200 ms",
+            cost: "0.0250 $",
+            latencyScore: 70,
+            guardrails: "State Privé éphémère pour chaque worker ; fusion atomique lors du Superstep."
+          },
+          {
+            id: "specialist_workers",
+            title: "2. Essaim de Sous-Agents Spécialistes (Parallèle)",
+            desc: "Worker Recherche, Worker Code, Worker Validation",
+            badge: "Workers Dédiés (Map-Reduce)",
+            why: "Chaque sous-agent opère dans un contexte propre sans hériter du bruit des autres tâches.",
+            alternatives: [
+              "Exécution séquentielle lente (Rejeté : Temps total > 30s)",
+              "Partage du même historique géant (Rejeté : Context Poisoning)"
+            ],
+            latency: "3 500 ms (Parallèle)",
+            cost: "0.0500 $",
+            latencyScore: 90,
+            guardrails: "Plafond strict de temps d'exécution (timeout 20s par worker)."
+          },
+          {
+            id: "adversarial_eval",
+            title: "3. Agent Évaluateur (Maker-Checker)",
+            desc: "Critique indépendant avec contexte vierge",
+            badge: "Audit & Non-Régression",
+            why: "Élimine le biais de confirmation : le modèle qui a écrit le code ne doit jamais être celui qui valide ses propres tests.",
+            alternatives: [
+              "Auto-évaluation par l'agent créateur (Rejeté : Biais d'aveuglement)",
+              "Validation humaine sur 100% des cas (Rejeté : Goulot d'étranglement opérationnel)"
+            ],
+            latency: "1 500 ms",
+            cost: "0.0180 $",
+            latencyScore: 50,
+            guardrails: "Critères d'acceptation binaires (Pass/Fail) avant notification finale."
+          }
+        ]
+      }
+    };
+
+    let currentTopology = 'workflow';
+    let selectedNodeId = null;
+
+    function renderTopology(key) {
+      currentTopology = key;
+      const data = topologies[key];
+      const container = document.getElementById('diagramContainer');
+      container.innerHTML = '';
+
+      data.nodes.forEach((node, index) => {
+        const card = document.createElement('div');
+        card.className = `node-card ${selectedNodeId === node.id ? 'selected' : ''}`;
+        card.style.width = '700px';
+        card.onclick = () => selectNode(node);
+
+        card.innerHTML = `
+          <div class="node-header">
+            <span class="node-title">${node.title}</span>
+            <span class="node-badge">${node.badge}</span>
+          </div>
+          <div class="node-desc">${node.desc}</div>
+          <div class="node-footer">
+            <span>⏱️ Latence : ${node.latency}</span>
+            <span>💰 Coût : ${node.cost}</span>
+          </div>
+        `;
+
+        container.appendChild(card);
+
+        if (index < data.nodes.length - 1) {
+          const arrow = document.createElement('div');
+          arrow.className = 'arrow-down';
+          container.appendChild(arrow);
+        }
+      });
+
+      // Select first node by default
+      if (data.nodes.length > 0) {
+        selectNode(data.nodes[0]);
+      }
+    }
+
+    function selectNode(node) {
+      selectedNodeId = node.id;
+      document.querySelectorAll('.node-card').forEach(c => c.classList.remove('selected'));
+      event?.currentTarget?.classList.add('selected');
+
+      document.getElementById('inspTitle').innerText = node.title;
+      document.getElementById('inspIntro').innerText = node.desc;
+      document.getElementById('inspWhy').innerText = node.why;
+      
+      const altList = document.getElementById('inspAlternatives');
+      altList.innerHTML = '';
+      node.alternatives.forEach(alt => {
+        const li = document.createElement('li');
+        li.innerText = alt;
+        altList.appendChild(li);
+      });
+
+      document.getElementById('inspMetrics').innerText = `Latence typique : ${node.latency} | Coût unitaire d'inférence : ${node.cost}`;
+      document.getElementById('inspLatencyBar').style.width = `${Math.min(node.latencyScore, 100)}%`;
+      document.getElementById('inspGuardrails').innerText = node.guardrails;
+    }
+
+    function switchTopology(key) {
+      document.querySelectorAll('.sketch-btn').forEach(b => b.classList.remove('active'));
+      if (key === 'workflow') document.getElementById('btnModeWorkflow').classList.add('active');
+      if (key === 'react') document.getElementById('btnModeReAct').classList.add('active');
+      if (key === 'multi') document.getElementById('btnModeMulti').classList.add('active');
+      renderTopology(key);
+    }
+
+    function toggleTheme() {
+      const current = document.body.getAttribute('data-theme');
+      if (current === 'dark') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', 'dark');
+      }
+    }
+
+    // Initial render
+    renderTopology('workflow');
+  </script>
+</body>
+</html>

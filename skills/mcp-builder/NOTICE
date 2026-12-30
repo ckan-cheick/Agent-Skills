@@ -1,0 +1,10 @@
+mcp-builder
+Copyright 2026 Cheicknè Kanouté
+
+Ce skill contient des fichiers du skill mcp-builder d'Anthropic, sous licence Apache 2.0 :
+https://github.com/anthropics/skills/tree/main/skills/mcp-builder
+
+- reference/06_evaluation_benchmarking.md (modifié : chemins des scripts, version du SDK)
+- scripts/evaluation/connections.py, example_evaluation.xml (non modifiés)
+- scripts/evaluation/requirements.txt (modifié : version du SDK)
+- scripts/evaluation/evaluation.py (modifié : lecture XML avec defusedxml si disponible)

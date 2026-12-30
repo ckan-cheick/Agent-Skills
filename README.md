@@ -8,7 +8,17 @@ Mes skills pour les agents de code comme Claude Code. Un skill est un dossier d'
 
 ## Skills disponibles
 
-Les premiers skills arrivent bientôt.
+| Skill | À quoi il sert | Licence |
+| --- | --- | --- |
+| [ai-engineer](skills/ai-engineer) | Concevoir l'architecture d'un système d'IA avant de coder | MIT |
+| [product-engineer](skills/product-engineer) | Passer d'une idée à un PRD, en validant le problème d'abord | MIT |
+| [web-designer](skills/web-designer) | Concevoir, refondre et auditer des sites et des dashboards | MIT |
+| [senior-dev](skills/senior-dev) | Écrire, refactorer et relire du code au niveau senior | Apache 2.0 |
+| [mcp-builder](skills/mcp-builder) | Créer, tester et publier des serveurs et clients MCP | Apache 2.0 |
+| [secure-project](skills/secure-project) | Auditer et durcir la sécurité d'un projet | Apache 2.0 |
+| [hack-me](skills/hack-me) | Tester ses propres applications avant la mise en production | Apache 2.0 |
+
+`secure-project` et `hack-me` s'appuient sur les skills de [mukul975/Anthropic-Cybersecurity-Skills](https://github.com/mukul975/Anthropic-Cybersecurity-Skills), à installer à part. `hack-me` ne doit viser que des systèmes qui vous appartiennent ou que vous êtes autorisé à tester.
 
 ## Installation
 
@@ -36,4 +46,4 @@ skills/
 
 ## Licence
 
-[MIT](LICENSE), sauf mention contraire dans le dossier d'un skill.
+[MIT](LICENSE), sauf pour les skills qui ont leur propre fichier `LICENSE` (Apache 2.0). Les fichiers `NOTICE` indiquent ce qui vient d'autres projets.

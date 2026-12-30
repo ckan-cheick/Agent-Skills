@@ -1,0 +1,20 @@
+{
+  "name": "mcp-typescript-server-example",
+  "version": "1.0.0",
+  "description": "Serveur MCP TypeScript moderne avec SDK officiel v2",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "typescript": "^5.7.2"
+  }
+}
+
