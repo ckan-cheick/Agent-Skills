@@ -51,7 +51,7 @@
 
 ## 3. Quand le Fine-Tuning est-il Légitime ?
 
-Ne lancez un projet de fine-tuning (typiquement LoRA ou QLoRA sur un modèle open-source comme Llama 3 ou Mistral) que dans ces 4 scénarios stricts :
+Ne lancez un projet de fine-tuning (typiquement LoRA ou QLoRA sur un modèle à poids ouverts, par exemple des familles Llama, Mistral ou Qwen) que dans ces 4 scénarios stricts :
 1. **Économie d'échelle sur les tokens** : Vous faites 1 million d'appels par jour avec un prompt de 3 000 tokens d'instructions. En distillant ces règles dans les poids d'un petit modèle (8B), le prompt passe à 100 tokens, divisant la facture par 10.
 2. **Langage ou syntaxe propriétaire** : Manipulation d'un DSL interne, d'un langage de programmation rare ou de formats JSON hautement contraints où les modèles généralistes trébuchent.
 3. **Latence critique extrême (< 200 ms)** : Pour éviter le prefill lourd de gros prompts sur un modèle frontier.

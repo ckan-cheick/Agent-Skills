@@ -34,20 +34,22 @@ D'après les retours d'expérience de l'industrie, le travail d'un AI Product En
 
 ## 2. L'Économie des Jetons (*Unit Economics of Tokens*)
 
-L'erreur mortelle des débutants est d'appeler le modèle de frontière le plus puissant et le plus cher (ex: GPT-4o, Claude 3.5 Sonnet / Opus, Gemini 1.5 Pro) pour des tâches triviales de classification ou d'extraction.
+L'erreur mortelle des débutants est d'appeler le modèle de frontière le plus puissant et le plus cher (ex: GPT-6.3 Astra, Claude Opus 5.6, Gemini Carbon) pour des tâches triviales de classification ou d'extraction.
 
 ### La Pyramide de Routage Économique :
 ```
           ▲
          / \     Modèle Frontier (Complex Reasoning, Synthèse critique)
-        /   \    Coût : ~3 $ à 15 $ / million de tokens | Latence : 2-5 s
+        /   \    Coût : 4 à 8 $ (input), 20 à 40 $ (output) / million de tokens | Latence : 2-5 s
        /─────\
-      /       \   Modèles Légers / Spécialisés (Gemini Flash, Haiku, GPT-4o-mini)
-     /         \  Coût : ~0.15 $ à 0.60 $ / million de tokens | Latence : < 400 ms
+      /       \   Modèles Légers / Spécialisés (Claude Haiku 5.5, GPT-6 Luna, Gemini 3.5 Flash-Lite)
+     /         \  Coût : 0,10 à 0,30 $ (input), 0,50 à 2,50 $ (output) / million de tokens | Latence : < 400 ms
     /───────────\
    /             \ Heuristiques Locales, Regex, Embeddings & Semantic Cache
   /               \ Coût : ~0.00 $ | Latence : < 10 ms
 ```
+
+Prix relevés le 30 décembre 2026, à vérifier chez chaque fournisseur avant tout calcul.
 
 ### Règles d'Or Économiques :
 1. **Cache sémantique et Prompt Caching** : Ne jamais repayer pour un préfixe d'instructions système identique.

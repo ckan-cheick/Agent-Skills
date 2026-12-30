@@ -390,11 +390,11 @@
           {
             id: "router",
             title: "2. Routeur d'Intention & Cascade de Modèles",
-            desc: "Petit modèle rapide (Gemini Flash / Claude Haiku)",
+            desc: "Petit modèle rapide (Claude Haiku 5.5 / GPT-6 Luna)",
             badge: "Modèle Flash | ~250ms",
-            why: "Ne jamais utiliser un modèle de frontière à 15$/M tokens pour classifier du texte. Un modèle léger suffit amplement.",
+            why: "Ne jamais utiliser un modèle de frontière à 20 $/M tokens de sortie pour classifier du texte. Un modèle léger suffit amplement.",
             alternatives: [
-              "GPT-4o / Claude 3.5 Sonnet direct (Rejeté : Gaspillage budgétaire x20)",
+              "GPT-6.2 Sol / Claude Sonnet 5.6 direct (Rejeté : Gaspillage budgétaire x20)",
               "Regex pure (Rejeté : Trop rigide face aux variations de langage naturel)"
             ],
             latency: "280 ms (TTFT)",
@@ -455,7 +455,7 @@
           {
             id: "react_brain",
             title: "1. Cerveau ReAct (Raisonnement & Intention)",
-            desc: "Modèle Frontier (Claude 3.5 Sonnet / GPT-4o)",
+            desc: "Modèle Frontier (Claude Opus 5.6 / GPT-6.3 Astra)",
             badge: "Frontier | ~1 200ms",
             why: "Nécessaire ici car l'agent doit formuler un plan de pensée (Chain-of-Thought) et arbitrer dynamiquement.",
             alternatives: [
@@ -465,7 +465,7 @@
             latency: "1 400 ms",
             cost: "0.0150 $",
             latencyScore: 60,
-            guardrails: "Plafond de température à 0.0 pour réduire la variance."
+            guardrails: "Sorties structurées (schéma strict) pour réduire la variance."
           },
           {
             id: "harness_loop",
@@ -506,7 +506,7 @@
             id: "supervisor_agent",
             title: "1. Agent Superviseur & Planificateur",
             desc: "Orchestrateur central gérant le State Partagé",
-            badge: "Claude Sonnet | Décomposition",
+            badge: "Claude Sonnet 5.6 | Décomposition",
             why: "Isole la complexité : le superviseur ne résout pas la tâche, il découpe le brief et coordonne les spécialistes.",
             alternatives: [
               "Essaim sans hiérarchie (Swarm libre) (Rejeté : Risque de dérive chaotique)",

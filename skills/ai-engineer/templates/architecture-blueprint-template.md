@@ -27,8 +27,8 @@
   - *Alternative B (Prompt unique sans outils)* : Rejetée car le modèle hallucine sur les soldes comptables récents.
 
 ### B. Choix des Modèles & Stratégie de Routage
-- **Modèle de Réflexion / Raisonnement Lourd** : `[ex: Claude 3.5 Sonnet / GPT-4o]` pour `[Étape critique : Arbitrage et validation finale]`.
-- **Modèle Rapide / Extraction & Triage** : `[ex: Gemini Flash / Claude Haiku / GPT-4o-mini]` pour `[Classification des intentions et parsing JSON]`.
+- **Modèle de Réflexion / Raisonnement Lourd** : `[ex: Claude Opus 5.6 / GPT-6.3 Astra]` pour `[Étape critique : Arbitrage et validation finale]`.
+- **Modèle Rapide / Extraction & Triage** : `[ex: Claude Haiku 5.5 / GPT-6 Luna / Gemini 3.5 Flash-Lite]` pour `[Classification des intentions et parsing JSON]`.
 - **Justification Économique** : `[Divise le coût moyen par tâche par 4x en conservant une exactitude de 99%]`.
 
 ---
@@ -116,5 +116,5 @@
   - [ ] Les schémas JSON sont validés sans exception de typage.
   - [ ] Aucun secret ni PII (email, numéro de carte) n'apparaît dans les logs de sortie.
   - [ ] Les outils critiques ne sont jamais exécutés sans confirmation humaine.
-- **LLM-as-a-Judge** : Évaluation automatique hebdomadaire avec Claude 3.5 Sonnet sur les critères de pertinence (1 à 5) et d'exactitude factuelle.
+- **LLM-as-a-Judge** : Évaluation automatique hebdomadaire avec un modèle de pointe (ex : Claude Opus 5.6) sur les critères de pertinence (1 à 5) et d'exactitude factuelle.
 - **Traçabilité** : Instrumenté avec `[LangSmith / OpenTelemetry / Phoenix]` pour capturer 100% des trajectoires.

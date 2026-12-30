@@ -69,7 +69,7 @@ Les « 20 % de finition » où l'œil humain fait la différence.
 | Génération | v0, Cursor, Replit, Lovable, Antigravity, Magic Patterns ; modèles Claude, GPT, Gemini |
 | Palettes | **Coolors**, Anchor (capturer une palette à partir d'une vraie photo) |
 | Composants | Coconut UI, React Bits, Magic UI, Rive, Motion.dev, Unicorn Studio |
-| Visuels et vidéo de fond | ChatGPT, Gemini, Limura (images 16:9) ; Higsfield, Veo 3, Vidu, Minimax (animation de 4 à 8 s) |
+| Visuels et vidéo de fond | ChatGPT, Gemini, Limura (images 16:9) ; Higsfield, Gemini Omni Flash, Vidu, Minimax (animation de 4 à 8 s) |
 | Polices libres de droits | Font Share, The League of Movable Type, Font Fabric |
 | Tests | TestSprite CLI avec Antigravity ou Cursor |
 

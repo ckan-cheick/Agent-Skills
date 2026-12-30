@@ -10,7 +10,7 @@ Dans le logiciel déterministe, les logs textuels traditionnels suffisent. Dans 
 
 ```
 [ TRACE : Demande utilisateur "Résilier abonnement et rembourser" ]
- ├── [ SPAN 1 : Agent Superviseur Inférence ] (TTFT: 240ms, Tokens: 450, Modèle: Haiku)
+ ├── [ SPAN 1 : Agent Superviseur Inférence ] (TTFT: 240ms, Tokens: 450, Modèle: Haiku 5.5)
  │    └── Décision : Appel de l'outil `lookup_user_account`
  ├── [ SPAN 2 : Outil SQL Exécution ] (Durée: 35ms, Statut: 200 OK)
  │    └── Données retournées : ID Client, Plan Annuel, Date d'inscription
@@ -50,7 +50,7 @@ Dans le logiciel déterministe, les logs textuels traditionnels suffisent. Dans 
                                     ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 3. LLM-AS-A-JUDGE (Évaluation Sémantique Qualifiée)                    │
-│    • Un modèle de pointe (Claude 3.5 Sonnet / GPT-4o) note la réponse  │
+│    • Un modèle de pointe (ex : Claude Opus 5.6) note la réponse       │
 │      sur une grille critériée de 1 à 5 :                              │
 │      - Exactitude factuelle par rapport aux documents fournis          │
 │      - Clarté, ton et concision                                       │

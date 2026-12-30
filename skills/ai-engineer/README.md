@@ -14,7 +14,7 @@ Ce skill couvre :
 - **Context Engineering & Mémoire** : Atténuation du *Lost in the Middle*, prévention des 4 failure modes (*Context Poisoning, Distraction, Confusion, Clash*), et architecture tripartite de mémoire (Sémantique SQL, Épisodique vectorielle, Procédurale).
 - **Protocole MCP (Anthropic)** : Architecture Client/Serveur, typage strict Zod/Pydantic, principe du moindre privilège et points d'arrêt Human-in-the-Loop (HITL).
 - **RAG Moderne & Recherche Hybride** : Dépassement du RAG naïf via BM25 + Vecteurs denses, fusion RRF, réordonnancement par Cross-Encoder (Cohere/BGE), et chunking hiérarchique.
-- **Économie des Tokens & Cascading** : Prefill vs Decode, Prompt Caching (économie jusqu'à 90%), et routage pyramidal (Frontier vs Flash vs Regex).
+- **Économie des Tokens & Cascading** : Prefill vs Decode, Prompt Caching (90 % ou plus d'économie sur les tokens en cache), et routage pyramidal (Frontier vs Flash vs Regex).
 - **Observabilité & Volant d'Inertie des Evals** : Traces hiérarchiques, métriques clés (TTFT, CPTC), Golden Benchmark, invariants déterministes et LLM-as-a-Judge.
 
 ---
