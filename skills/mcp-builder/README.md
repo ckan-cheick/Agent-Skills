@@ -1,6 +1,6 @@
 # mcp-builder — Orchestrateur et Builder Model Context Protocol (MCP)
 
-`mcp-builder` est un skill pour concevoir, implémenter, sécuriser, tester, évaluer, déboguer et publier des intégrations basées sur le **Model Context Protocol (MCP)** pour **Claude Code** et **Google Antigravity**.
+`mcp-builder` est un skill pour concevoir, implémenter, sécuriser, tester, évaluer, déboguer et publier des intégrations basées sur le **Model Context Protocol (MCP)**.
 
 ---
 
@@ -71,7 +71,7 @@ Déclenchez ce skill naturellement dans vos prompts :
 > $\rightarrow$ Active `reference/07_api_wrapper_and_registries.md` pour implémenter le rate-limiting, la pagination et le packaging Smithery / NPM.
 
 ### 3. Évaluer la qualité de vos outils pour les LLMs
-> *"Comment m'assurer que mon serveur MCP est facilement utilisable par Claude ou Antigravity ?"*  
+> *"Comment m'assurer que mon serveur MCP est facilement utilisable par un agent IA ?"*  
 > $\rightarrow$ Active `reference/06_evaluation_benchmarking.md` et configure le banc de test `scripts/evaluation/evaluation.py`.
 
 ### 4. Sécuriser et gouverner les accès

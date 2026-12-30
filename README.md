@@ -2,9 +2,9 @@
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Mes skills pour les agents de code comme Claude Code. Un skill est un dossier d'instructions que l'agent charge quand une tâche s'y prête.
+Mes skills pour les agents de code : Cursor, Codex, Antigravity, Claude Code et tous ceux qui prennent en charge le format Agent Skills. Un skill est un dossier d'instructions que l'agent charge quand une tâche s'y prête.
 
-> **In English:** a collection of my skills for coding agents such as Claude Code. Each folder in `skills/` is a standalone skill. MIT licensed unless a skill says otherwise.
+> **In English:** a collection of my skills for any coding agent that supports the Agent Skills format (Cursor, Codex, Antigravity, Claude Code and others). Each folder in `skills/` is a standalone skill. MIT licensed unless a skill says otherwise.
 
 ## Skills disponibles
 
@@ -22,16 +22,32 @@ Mes skills pour les agents de code comme Claude Code. Un skill est un dossier d'
 
 ## Installation
 
-Copiez le dossier du skill voulu dans le dossier des skills de Claude Code :
+Ces skills suivent le format ouvert [Agent Skills](https://agentskills.io) : ils marchent avec Cursor, Codex, Antigravity, Claude Code et les autres agents qui lisent les fichiers `SKILL.md`.
 
-- pour tous vos projets : `~/.claude/skills/`
-- pour un seul projet : `.claude/skills/`, à la racine du projet
+### Avec une commande
+
+Il faut [Node.js](https://nodejs.org). L'outil [`skills`](https://github.com/vercel-labs/skills) demande quels skills installer et pour quels agents :
 
 ```bash
-git clone https://github.com/ckan-cheick/Agent-Skills.git
-mkdir -p ~/.claude/skills
-cp -r Agent-Skills/skills/<nom-du-skill> ~/.claude/skills/
+npx skills add ckan-cheick/Agent-Skills
 ```
+
+Pour installer un seul skill :
+
+```bash
+npx skills add ckan-cheick/Agent-Skills --skill web-designer
+```
+
+### À la main
+
+Copiez le dossier du skill voulu, par exemple `skills/web-designer`, à l'endroit que lit votre agent :
+
+| Agent | Pour un projet | Pour tous vos projets |
+| --- | --- | --- |
+| Cursor, Codex, Antigravity, Gemini CLI, GitHub Copilot, Windsurf, OpenCode… | `.agents/skills/` | `~/.agents/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+
+Votre agent n'est pas dans la liste ? Voyez les [agents pris en charge](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
 ## Organisation
 

@@ -11,7 +11,7 @@ Le Model Context Protocol repose sur une architecture client-serveur standardis�
 ```
 ┌────────────────────────────────────────────────────────┐
 │                   HÔTE / APPLICATION                   │
-│   (Claude Desktop, Google Antigravity, IDEs, Web App)  │
+│   (Cursor, Codex, Antigravity, Claude, app web)        │
 │                                                        │
 │   ┌────────────────────┐      ┌────────────────────┐   │
 │   │   Modèle IA (LLM)  │      │     Client MCP     │   │

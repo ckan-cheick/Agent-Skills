@@ -1,6 +1,6 @@
 # Vérification visuelle avant livraison
 
-Ne jamais livrer une page sans l'avoir **vue**. Cette étape se fait avec un navigateur (Claude in Chrome, le navigateur intégré, ou Cowork) ; sans navigateur, le dire clairement et lister les vérifications à faire à la main.
+Ne jamais livrer une page sans l'avoir **vue**. Cette étape se fait avec le navigateur de l'agent (intégré, extension ou serveur MCP comme Playwright) ; sans navigateur, le dire clairement et lister les vérifications à faire à la main.
 
 ## 1. Méthode
 

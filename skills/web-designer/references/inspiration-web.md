@@ -1,6 +1,6 @@
 # S'inspirer en direct sur le web (Awwwards, Mobbin, Land-book…)
 
-Avant de proposer une direction, l'agent **va voir ce qui se fait de mieux**, avec un navigateur : Cowork (avec l'extension Claude in Chrome ou l'usage de l'ordinateur), le navigateur intégré de Claude Code, ou Claude in Chrome. Sans navigateur : demander à l'utilisateur des liens ou des captures.
+Avant de proposer une direction, l'agent **va voir ce qui se fait de mieux**, avec le navigateur de l'agent : intégré, extension ou serveur MCP comme Playwright. Sans navigateur : demander à l'utilisateur des liens ou des captures.
 
 ## 1. Où aller (selon le besoin)
 
@@ -78,8 +78,7 @@ Dans la conversation, ou en page / document partageable si l'outil existe. Le mo
 - **Durée** : 15 à 20 minutes, 8 à 12 références. L'objectif est une décision, pas une collection.
 - Si un site bloque l'accès (403, mur de connexion), passer au suivant et le noter.
 
-## 7. Dans Cowork
+## 7. Sans dossier de projet
 
-- Le skill s'importe dans Cowork (archive `.zip` du dossier du skill, via les réglages des compétences de l'application Claude).
-- Cowork n'a pas forcément de dossier de projet : le moodboard et les hooks se livrent **dans la conversation** ou dans un document partageable.
+- Dans un agent sans dossier de projet, le moodboard et les hooks se livrent **dans la conversation** ou dans un document partageable.
 - Ce skill ne contient aucun script : tout est applicable avec le navigateur et les listes de contrôle.

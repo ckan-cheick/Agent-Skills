@@ -36,7 +36,7 @@ Identifier le besoin dominant parmi les axes suivants :
 - **Sécurité & Gouvernance** : "Comment sécuriser mon serveur MCP ?", "Politiques Cedar", "Audit trail Ed25519", "Empêcher les modifications hors dossier".
 - **Développement Serveur (Polyglotte)** : "Crée un serveur MCP en TypeScript / Python / C# / Go / Rust", "Build vs Buy : Azure/GitHub MCP vs Custom".
 - **Pattern API Wrapper & Publication** : "Enveloppe cette API REST en serveur MCP", "Publie sur Smithery ou Glama", "Gère la pagination et le rate limiting".
-- **Développement Client & Synergie Agent** : "Comment connecter Claude ou Antigravity à mon serveur ?", "Créer un client MCP", "Combiner MCP avec des Agent Skills".
+- **Développement Client & Synergie Agent** : "Comment connecter mon agent à mon serveur ?", "Créer un client MCP", "Combiner MCP avec des Agent Skills".
 - **Inspection & Débogage Direct** : "Mon serveur ne répond pas", "Lance l'inspecteur MCP", "Erreur JSON-RPC", "Tester mes outils en direct".
 - **Évaluation & Benchmarking LLM** : "Comment tester si mon serveur MCP est performant pour les LLM ?", "Crée 10 questions d'évaluation", "Lance le script de benchmark".
 
@@ -47,7 +47,7 @@ Examiner la structure du répertoire de travail pour identifier la pile techniqu
 - Présence de `.csproj` / `.sln` $\rightarrow$ Privilégier **C# / .NET (`Microsoft.Mcp.Core`)**.
 - Présence de `go.mod` $\rightarrow$ Privilégier **Go (`mcp-go`)**.
 - Présence de `Cargo.toml` $\rightarrow$ Privilégier **Rust (`rmcp`)**.
-- Fichiers de configuration de clients (`claude_desktop_config.json`, configurations Antigravity) $\rightarrow$ Axe client / raccordement.
+- Fichiers de configuration de clients (`mcp.json`, `config.toml`, `claude_desktop_config.json`…) $\rightarrow$ Axe client / raccordement.
 
 ### Étape 3 : Router et charger le sous-domaine pertinent
 Consulter [`reference/catalog.md`](reference/catalog.md) avec les mots-clés de la demande pour extraire les fiches exactes :

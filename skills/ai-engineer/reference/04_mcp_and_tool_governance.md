@@ -11,8 +11,8 @@ Créé par Anthropic fin 2024 et adopté par l'écosystème open-source, **MCP**
 ```
 ┌───────────────────────┐
 │       LLM CLIENT      │
-│  (Claude, Antigravity,│
-│   Cursor, Agent Host) │
+│  (Cursor, Codex,      │
+│   Antigravity, Claude)│
 └───────────┬───────────┘
             │  Protocole MCP unifié (JSON-RPC 2.0 via stdio / SSE)
             ▼

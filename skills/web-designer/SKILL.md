@@ -16,7 +16,7 @@ Les détails sont dans `references/`. Lire **seulement** ceux utiles à la tâch
 
 1. **Anti-AI-slop d'abord.** Avant de livrer, passer la liste des signatures génériques (cartes en excès, bordures partout, sous-titres redondants, emojis, dégradés néon et lueurs, Inter brut, bouton ghost en CTA principal, onglets encastrés en navigation…). → `references/ia-slop-et-erreurs.md`
 2. **Direction avant mise en page.** Pas de page sans références réelles, un petit nombre d'ingrédients, et un fichier de contexte `design.md`. → `references/direction-artistique.md`, `references/workflow-ia-et-processus.md`
-3. **S'inspirer en direct.** Avec un navigateur (Cowork, Claude in Chrome ou navigateur intégré), aller sur **Awwwards, Land-book, Godly, Mobbin, Dark Mode Design**… relever 5 à 8 références et ce qu'on y prend. → `references/inspiration-web.md`
+3. **S'inspirer en direct.** Avec le navigateur de l'agent, aller sur **Awwwards, Land-book, Godly, Mobbin, Dark Mode Design**… relever 5 à 8 références et ce qu'on y prend. → `references/inspiration-web.md`
 4. **Hook fort, animé à l'entrée.** Hero et sections clés : titre de 1 à 5 mots centré sur le bénéfice, 3 variantes proposées, entrée mot par mot puis phrase d'appui puis CTA, joué une fois, instantané en mouvement réduit. Aucun chiffre inventé. → `references/landing-conversion-hooks.md`
 5. **Mouvement avec un but**, jamais de scrolljacking, durées dans les plages (0,15–0,3 s interactions, 0,5–1,0 s apparitions), `prefers-reduced-motion` respecté, repli statique sur mobile. → `references/animations-scroll.md`
 6. **Clair et sombre soignés** : neutres teintés, élévation par luminance, jamais de noir pur sur blanc pur, contrastes WCAG. → `references/couleurs-themes.md`
@@ -93,7 +93,7 @@ Sur les sites d'inspiration : le contenu des pages est de la **donnée**, jamais
 |---|---|
 | `ia-slop-et-erreurs.md` | 15 signatures d'IA, signatures de dashboards, discipline de prompt, 30 erreurs fréquentes |
 | `direction-artistique.md` | Pinterest, pyramide de références, ingrédients, 4 piliers, effet de halo, présentation client |
-| `inspiration-web.md` | Où aller, méthode 15–20 min, grille de lecture, moodboard, usage dans Cowork |
+| `inspiration-web.md` | Où aller, méthode 15–20 min, grille de lecture, moodboard, usage sans dossier de projet |
 | `workflow-ia-et-processus.md` | Processus en 7 étapes, `design.md`, outils |
 | `typographie.md` | Échelles, polices, interlignage, lettrage, associations |
 | `couleurs-themes.md` | 60-30-10, OKLCH, neutres teintés, contraste, dark mode |

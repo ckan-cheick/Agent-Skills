@@ -235,7 +235,7 @@ Avant de coder un serveur personnalisé à partir de zéro, vérifiez si la fonc
 
 ## 7. Configuration et Raccordement du Serveur
 
-Pour raccorder ce serveur à **Claude Code** ou **Antigravity** en local, ajouter dans le fichier de configuration JSON du client (`claude_desktop_config.json` ou configuration Antigravity) :
+Pour raccorder ce serveur à un agent en local, le déclarer dans la configuration MCP du client. Beaucoup de clients (Cursor, Antigravity, Claude…) utilisent un fichier JSON avec une clé `mcpServers`. Codex utilise un fichier TOML (`config.toml`), avec les mêmes informations. L'emplacement exact est dans la documentation de chaque client.
 
 ```json
 {

@@ -74,8 +74,7 @@ wireless, offensive-security, privacy-compliance, social-engineering, etc.).
    confirmation avant d'utiliser un skill offensif.
 
 5. **Invoquer chaque skill retenu** avec l'outil d'invocation de skills de
-   l'environnement (l'outil `Skill` dans Claude Code ; l'équivalent dans
-   Antigravity), un par un. Limiter à 3–6 skills par passage pour rester
+   l'environnement (ou, à défaut, en lisant son `SKILL.md`), un par un. Limiter à 3–6 skills par passage pour rester
    gérable ; s'il y a plus de candidats pertinents, traiter les plus
    critiques d'abord et proposer de continuer avec le reste ensuite.
 

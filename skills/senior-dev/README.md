@@ -1,6 +1,6 @@
 # senior-dev — Ingénieur Logiciel Senior & Architecte Craftsmanship
 
-`senior-dev` est un skill d'ingénierie logicielle pour concevoir, implémenter, refactorer, auditer et assainir des bases de code professionnelles pour **Claude Code** et **Google Antigravity**.
+`senior-dev` est un skill d'ingénierie logicielle pour concevoir, implémenter, refactorer, auditer et assainir des bases de code professionnelles.
 
 ---
 
@@ -72,7 +72,7 @@ senior-dev/
 
 ## Exemples d'Utilisation
 
-Déclenchez ce skill naturellement dans Claude Code ou Google Antigravity :
+Déclenchez ce skill naturellement dans votre agent :
 
 ### 1. Refactorer du code avec une approche senior
 > *"Refactore cette fonction de paiement pour qu'elle respecte les règles de modules profonds, d'idempotence et de gestion d'échec d'abord"*  
